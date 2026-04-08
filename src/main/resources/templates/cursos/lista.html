@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Cursos</title>
+</head>
+<body>
+    <h2>Cursos</h2>
+    <a th:href="@{/}">Volver al inicio</a> 
+    <span sec:authorize="hasRole('ADMIN')">
+        | <a th:href="@{/cursos/nuevo}">Crear Nuevo Curso (Requiere ADMIN)</a>
+    </span>
+    <br><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="curso : ${cursos}">
+                <td th:text="${curso.id}"></td>
+                <td th:text="${curso.nombre}"></td>
+                <td th:text="${curso.descripcion}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

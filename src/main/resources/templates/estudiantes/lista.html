@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Estudiantes</title>
+</head>
+<body>
+    <h2>Estudiantes</h2>
+    <a th:href="@{/}">Volver al inicio</a> 
+    <span sec:authorize="hasRole('ADMIN')">
+        | <a th:href="@{/estudiantes/nuevo}">Registrar Estudiante (Requiere ADMIN)</a>
+    </span>
+    <br><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>Curso</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="estudiante : ${estudiantes}">
+                <td th:text="${estudiante.id}"></td>
+                <td th:text="${estudiante.nombre}"></td>
+                <td th:text="${estudiante.apellido}"></td>
+                <td th:text="${estudiante.email}"></td>
+                <td th:text="${estudiante.curso != null ? estudiante.curso.nombre : 'Sin curso'}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
